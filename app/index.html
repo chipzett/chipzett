@@ -692,6 +692,10 @@ body.ph.nopen .pal{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .pfocus.slim{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}.pfocus.slim>:not(.pclose){display:none}.pfocus.slim .pclose{width:100%}
 .pens .txt:disabled{opacity:.35}
 body.ph .note.open .tblb{gap:8px;flex-wrap:wrap}body.ph .note.open .tblb button{min-height:38px;padding:0 14px;font-size:13.5px}
+/* phone: Style opens as a sheet from the bottom, the note stays visible above it */
+body.ph .pick:not(.menu){left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-height:56dvh;border-radius:24px 24px 0 0;padding:10px 14px calc(18px + env(safe-area-inset-bottom,0px));animation:pkup .28s cubic-bezier(.2,.8,.2,1);border-width:1px 0 0;z-index:60}
+body.ph .pick:not(.menu)::before{content:"";width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.28);align-self:center;flex:none;margin-bottom:2px}
+@keyframes pkup{from{transform:translateY(40px);opacity:0}}
 /* Year view */
 .d3{margin:12px 0 4px;border-radius:22px;padding:14px 14px 6px;background:linear-gradient(150deg,#2b2152,#1a1533);border:1px solid rgba(255,255,255,.13);color:#fff;font-family:var(--ui);box-shadow:0 22px 44px -28px #000;transition:border-color .4s,box-shadow .4s}
 .d3.kept{border-color:#ffd66b;box-shadow:0 0 0 1px rgba(255,214,107,.35),0 22px 44px -28px #000}
@@ -2161,7 +2165,7 @@ function fxLeave(d,kind,n){const r=d.getBoundingClientRect(),W=r.width,H=r.heigh
   requestAnimationFrame(frame);setTimeout(()=>{if(cv.isConnected){cv.remove();FXRUN=Math.max(0,FXRUN-1)}},T+1500);return true}
 function finish(n,done){
   const d=dom(n);if(!d)return;if(noteOn===n.id)stopNote();SK.delete(n.id);const p=d.firstChild;p.style.animationDelay='0s';
-  const fxk=fxOn()?(done?'seal':'burn'):'',fxDid=!!fxk&&((fxk==='burn'&&fxBurnGL(d,n))||fxLeave(d,fxk,n));if(!fxDid)p.classList.add(done?'crumple':'fall');if(done){if(!fxDid)boom(d);pal(DESK?rnd(['Shabash! Ek kaam kam.','Ho gaya? Mast.','Tick! Chai banti hai.']):L('Done. It is in Trash if you need it back.','Ho gaya. Wapas chahiye to Trash mein hai.'),!DESK)}else pal(DESK?rnd(['Gaya kachre mein.','Bye bye note.','Theek hai, uda diya.']):L('Moved to Trash.','Trash mein gaya.'),true);
+  const fxk=fxOn()?(done?'seal':'burn'):'',fxDid=!!fxk&&((fxk==='burn'&&fxBurnGL(d,n))||fxLeave(d,fxk,n));if(!fxDid)p.classList.add(done?'crumple':'fall');if(done){if(!fxDid)boom(d);pal(DESK?rnd(['Shabash! Ek kaam kam.','Ho gaya? Mast.','Tick! Chai banti hai.']):L('Done. It is in Trash if you need it back.','Ho gaya. Wapas chahiye to Trash mein hai.'),!DESK)}else if(DESK)pal(rnd(['Gaya kachre mein.','Bye bye note.','Theek hai, uda diya.']),true);
   trashPut(n,done);notes=notes.filter(x=>x!==n);d.removeAttribute('data-id');d.classList.add('leaving');save();renderCats();setTimeout(()=>{d.remove();tvSoon()},fxDid?FXMS[fxk]+440:700);
 }
 function drag(d,n,handle){
@@ -2670,7 +2674,7 @@ function yearDraw(phone,W,y0){
     if(!V.leave&&!used&&!nh)c.append(el('p','ye',L('Tell it how many leave days you get and it counts what is left. Leave next to a holiday shows how long the break really is.','Batao saal mein kitni chhutti milti hai, yeh bachi hui ginta rahega. Holiday ke saath li chhutti kitni lambi banti hai, yeh bhi dikhata hai.')));c.append(set);Bc.append(c)}
   yv.append(A,Bc,el('p','yfoot',L('Saved on this device only. It tracks what you enter and does not give investment advice.','Sirf is device pe save hota hai. Jo tum daalte ho wahi track karta hai, investment ki salah nahi deta.')));
   if(!phone){yv.style.width=Math.min(1120,W-44)+'px'}tv.append(yv);if(!phone)tv.style.height=(y0+yv.offsetHeight+150)+'px'}
-function tvGo(view,date){WS.view=view;if(date)WS.date=date;board.scrollTop=0;board.scrollLeft=0;applyFilter();czView()}
+function tvGo(view,date){WS.view=view;if(date)WS.date=date;board.scrollTop=0;board.scrollLeft=0;{const B=document.body,q=$('#zsearch');if(B.classList.contains('find')&&B.classList.contains('ph')&&q&&!q.value){B.classList.remove('find');const fb=$('.zfind');if(fb)fb.setAttribute('aria-pressed','false')}}applyFilter();czView()}
 function tvLayout(){
   if(DESK)return;const B=document.body,v=WS.view;B.classList.toggle('tv-on',v!=='all');['day','week','month','year'].forEach(k=>B.classList.toggle('tv-'+k,v===k));
   if(!tv.isConnected)board.prepend(tv);tv.textContent='';tv.style.cssText='';
