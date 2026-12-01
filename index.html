@@ -462,7 +462,10 @@ h1 .eyes b::after{content:"";position:absolute;width:46%;height:46%;left:27%;top
 .hsw{display:flex;gap:7px;opacity:1!important}.hsw i{width:20px;height:20px;border-radius:50%;border:2px solid rgba(27,20,48,.85);background:#ffd66b}.hsw i:nth-child(2){background:#ffb3c9}.hsw i:nth-child(3){background:#8fd6ff}.hsw i:nth-child(4){background:#7df0c6}.hsw i:nth-child(5){background:#1b1430}
 .hleg{margin-top:9px!important;font-size:12px}
 @media (prefers-reduced-motion:reduce){.hn,.hn *,.hn *::after{animation:none!important}}
-@media (min-width:1101px){.hero .wrap{grid-template-columns:minmax(0,38fr) minmax(0,62fr)!important;gap:clamp(28px,3vw,56px)!important}}
+@media (min-width:1101px){.hero .wrap{grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;gap:clamp(28px,3vw,56px)!important}}
+/* the headline is sized from its own column, so it always sits on two lines and never runs under the wall */
+.hero .wrap>:first-child{container-type:inline-size;min-width:0}
+.hero h1{font-size:clamp(26px,10.7cqw,86px)!important;line-height:1.04!important}.hero h1 .nb{white-space:nowrap!important}
 @media (max-width:1100px){.hwall{margin:0 calc(-1*clamp(18px,5vw,40px));overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}.hwall::-webkit-scrollbar{display:none}
 .hrun{display:flex;width:max-content;gap:12px;padding:4px clamp(18px,5vw,40px) 26px}.hcol{flex:0 0 clamp(168px,45vw,230px);gap:12px}.hcol:nth-child(2){margin-top:26px}.hcol:nth-child(4){margin-top:34px}.hn{padding:13px 13px 12px;border-radius:17px;font-size:12.5px}.hn>b{font-size:15px}.hrt b{font-size:22px}}
 /* phone polish: touch feel, carousels, comfortable targets */
@@ -621,7 +624,7 @@ h1,h2{text-wrap:balance}.lede{text-wrap:pretty}
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <h1>Make a note.<br><span class="nb">Make it <em>yours.</em></span></h1>
+    <h1>Make a note.<br><span class="nb">Make it <em>yours.</em><span class="eyes" aria-hidden="true"><b data-look></b><b data-look></b></span></span></h1>
     <p class="lede">One wall for everything you write down. Plain notes, lists and reminders, and notes that prepare the next step for you.</p>
     <div class="cta">
       <a class="btn go" href="app/index.html">Open ChipZett <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
