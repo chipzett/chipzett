@@ -697,6 +697,7 @@ body.ph .pick:not(.menu){left:0!important;right:0!important;top:auto!important;b
 body.ph .pick:not(.menu)::before{content:"";width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.28);align-self:center;flex:none;margin-bottom:2px}
 @keyframes pkup{from{transform:translateY(40px);opacity:0}}
 /* Year view */
+body.tv-year .zbar{display:none}
 .d3{margin:12px 0 4px;border-radius:22px;padding:14px 14px 6px;background:linear-gradient(150deg,#2b2152,#1a1533);border:1px solid rgba(255,255,255,.13);color:#fff;font-family:var(--ui);box-shadow:0 22px 44px -28px #000;transition:border-color .4s,box-shadow .4s}
 .d3.kept{border-color:#ffd66b;box-shadow:0 0 0 1px rgba(255,214,107,.35),0 22px 44px -28px #000}
 .d3 header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 8px}.d3 header b{font:700 17px var(--ui);letter-spacing:-.01em}.d3.kept header b{color:#ffd66b}.d3 header span{font:500 12.5px var(--ui);color:#b9add9}
@@ -1699,11 +1700,15 @@ function noteSays(n){
 const dom=n=>board.querySelector(`[data-id="${n.id}"]`);
 const TOPY=DESK?0:104;
 function place(){const w=board.clientWidth,h=board.clientHeight;return{x:Math.max(10,Math.random()*(w-260)),y:board.scrollTop+TOPY+Math.max(10,Math.random()*(h-TOPY-330))}}
+function freeSpot(x){const d=dom(x);if(!d||DESK||isPhone()||WS.view!=='all')return;const W=board.clientWidth,w=d.offsetWidth,h=d.offsetHeight,G=18,others=notes.filter(o=>o!==x&&!isHid(o)).map(o=>{const e=dom(o);return e&&!e.classList.contains('leaving')?{x:o.x,y:o.y,w:e.offsetWidth,h:e.offsetHeight}:null}).filter(Boolean),hit=(px,py)=>others.some(o=>px<o.x+o.w+G&&px+w+G>o.x&&py<o.y+o.h+G&&py+h+G>o.y);
+  const span=Math.min(W-40,1240),x0=Math.max(20,Math.round((W-span)/2));let f=null;for(let py=TOPY+16;py<TOPY+9000&&!f;py+=26)for(let px=x0;px+w<=x0+span;px+=34)if(!hit(px,py)){f=[px,py];break}
+  if(f){x.x=f[0];x.y=f[1];x.rot=+(Math.random()*3-1.5).toFixed(1);paint(d,x);save();setTimeout(()=>{try{d.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},60)}}
+function settle(x){if(DESK||isPhone()||WS.view!=='all')return;const d=dom(x);if(!d)return;const a={x:x.x,y:x.y,w:d.offsetWidth,h:d.offsetHeight};notes.filter(o=>o!==x&&!isHid(o)).forEach(o=>{const e=dom(o);if(!e||e.classList.contains('leaving'))return;if(o.x<a.x+a.w+8&&o.x+e.offsetWidth+8>a.x&&o.y<a.y+a.h+8&&o.y+e.offsetHeight+8>a.y){e.classList.add('glide');freeSpot(o);setTimeout(()=>e.classList.remove('glide'),700)}})}
 function add(n,fresh){
   const ac=CATS.find(c=>c[0]===activeCat),given=n;
   n=Object.assign({id:uid(),type:'text',text:'',cat:activeCat,color:ac?ac[2]:def.color,tex:def.tex,font:def.font,size:def.size,ink:def.ink,face:def.face,anim:def.anim,song:def.song,mood:def.mood,shape:def.shape||'',rot:DESK?+(Math.random()*8-4).toFixed(1):0,z:++zTop,made:Date.now()},place(),n);
   if(n.cat==='quick')n.cat='';if(n.agent&&!n.w)n.w=300;if(!('day' in given)&&WS.view!=='all'){const m=monday(WS.date),t=TODAY();n.day=WS.view==='day'?WS.date:WS.view==='week'&&(t<m||t>dadd(m,6))?m:t}if(!('agent' in given)&&(WS.agent||wsNext.agent)){n.agent=true;if(!n.w)n.w=300}if(!('space' in given)&&WS.space)n.space=WS.space;
-  n.text=tr(n.text);if(n.data)n.data=tr(n.data);if(n.items)n.items.forEach(i=>i.t=tr(i.t));notes.push(n);render(n,fresh);save();renderCats();tvSoon();return n;
+  n.text=tr(n.text);if(n.data)n.data=tr(n.data);if(n.items)n.items.forEach(i=>i.t=tr(i.t));notes.push(n);render(n,fresh);if(fresh&&!('x' in given))freeSpot(n);save();renderCats();tvSoon();return n;
 }
 
 /* ---------- agent preview ----------
@@ -1794,14 +1799,14 @@ function agAct(n,what,said){
 const agK=k=>({meeting:[L('Meeting','Meeting'),L('a meeting','ek meeting')],tasks:[L('Tasks','Kaam'),L('a to-do list','kaam ki list')],event:[L('Reminder','Reminder'),L('something with a date','tareekh wali cheez')],trip:[L('Trip','Safar'),L('a trip','ek safar')],money:[L('Money','Paisa'),L('money to keep track of','paise ka hisaab')],plan:[L('Plan','Plan'),L('a plan','ek plan')]})[k]||['',''];
 const AG_DATE=/\b(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|today|tomorrow|tonight)(?:\s+(?:at\s+)?\d{1,2}(?::\d\d)?\s?(?:am|pm)?)?|\b\d{1,2}(?::\d\d)?\s?(?:am|pm)\b|\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/gi;
 const agIn=t=>{const ms=t-Date.now();if(ms<0)return L('passed','nikal gaya');const m=Math.round(ms/6e4);if(m<60)return L('in '+Math.max(1,m)+' min',Math.max(1,m)+' min me');if(ms<20*36e5&&new Date(t).getDate()===new Date().getDate())return L('in '+Math.round(m/60)+' h',Math.round(m/60)+' ghante me');const a=new Date();a.setHours(0,0,0,0);const b=new Date(t);b.setHours(0,0,0,0);const dd=Math.round((b-a)/864e5);return dd<=0?L('today','aaj'):dd===1?L('tomorrow','kal'):L('in '+dd+' days',dd+' din me')};
-function agMoneyOf(T){const lines=String(T).split('\n'),body=(lines.length>1?lines.slice(1).join('\n'):lines[0])||'',rows=[];let n=0;const sm=body.match(/\b(?:split|divide|divided|share|shared|baant\w*)\b[^.\d\n]*?(\d{1,2})\b/i)||body.match(/\b(\d{1,2})\s+(?:people|persons|ways|of us|friends|log)\b/i);if(sm)n=+sm[1];
+function agMoneyOf(T){const lines=String(T).split('\n'),body=(lines.length>1?lines.slice(1).join('\n'):/^[^:\d]{2,40}:/.test(lines[0])?lines[0].slice(lines[0].indexOf(':')+1):lines[0])||'',rows=[];let n=0;const sm=body.match(/\b(?:split|divide|divided|share|shared|baant\w*)\b[^.\d\n]*?(\d{1,2})\b/i)||body.match(/\b(\d{1,2})\s+(?:people|persons|ways|of us|friends|log)\b/i);if(sm)n=+sm[1];
   body.split(/[,;\n]|\band\b|\.(?=\s|$)/i).forEach(x=>{x=x.trim();if(!x||/\b(split|divide|share|between|among|each|total)\b/i.test(x))return;const m=x.match(/^(.*?)[\s:=-]*(?:RM|MYR|Rs\.?|INR|USD|\$|€|£|₹)?\s?(\d[\d,]*(?:\.\d+)?)\s?(?:RM|MYR|ringgit|rupees|dollars)?$/i);if(!m)return;const l=m[1].replace(/[\s:=-]+$/,'').trim(),v=parseFloat(m[2].replace(/,/g,''));if(l&&/[a-z]/i.test(l)&&v>0&&!/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*$/i.test(l))rows.push({l:l.charAt(0).toUpperCase()+l.slice(1),v})});
   if(rows.length<2)return null;const total=rows.reduce((a,r)=>a+r.v,0);return{rows:rows.slice(0,12),total,n:n>1&&n<=50?n:0}}
 function agKind(n){const T=plainOf(n)||'',low=T.toLowerCase(),lines=T.split('\n').map(x=>x.trim()).filter(Boolean),first=(lines[0]||'').toLowerCase(),who=mailWho(T),items=n.type==='todo'?[]:agItems(n);let k='';
   const whens=[];agSents(T).forEach(x=>{const w=agWhen(x);if(w&&+w.d>Date.now()&&!whens.some(q=>Math.abs(q.t-w.d)<6e4)){let lab=x.replace(/\b(?:on|at|by|this|next)?\s*(?:mon|tues|wednes|thurs|fri|satur|sun)day\b.*$/i,'').replace(/\b(?:by|on|at)?\s*(?:today|tomorrow|tonight)\b.*$/i,'').replace(/\b(?:by|on|at)\s+\d.*$/i,'').replace(/\s*\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b.*$/i,'').replace(/\s*\b(?:on\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}\b.*$/i,'').trim().replace(/[.,;:]+$/,'');if(who)lab=lab.replace(/\b(her|him|them)\b/gi,who);{const due=x.match(/\b(?:wants?|needs?|asked for|send|deliver|submit|finish)\s+(?:the\s+|a\s+|an\s+)?(.+?)\s+by\b/i);if(due){const o=due[1].split(/\s+and\s+|,/)[0].replace(/^(?:the|a|an)\s+/i,'').trim();if(o&&o.split(/\s+/).length<=4)lab=o.charAt(0).toUpperCase()+o.slice(1)+L(' due',' ki tareekh')}}whens.push({t:+w.d,s:x,lab:stClip(lab||agTitle(n),30)})}});whens.sort((a,b)=>a.t-b.t);
   if(/\b(flight|boarding|airport|hotel|check-?in|train|pnr|booking ref|gate|departs?)\b/.test(low)||(/\b[A-Z]{2}\s?\d{3,4}\b/.test(T)&&/\b[A-Z]{3}\b[^a-z]*\b[A-Z]{3}\b/.test(T)))k='trip';
   else if((who&&/\b(call|meeting|met|client|wants|agreed|asked|discuss|spoke)/.test(low))||/\b(client|meeting|call with|minutes)\b/.test(first))k='meeting';
-  else if(fxMoney(T).length&&/\b(bill|split|owes?|paid|pay|due|budget|rent|invoice|expense|spent|total)\b/.test(low))k='money';
+  else if((fxMoney(T).length||agMoneyOf(T))&&/\b(bill|split|owes?|paid|pay|due|budget|rent|invoice|expense|spent|total)\b/.test(low))k='money';
   else if((lines.length>=4&&lines.slice(1).every(x=>x.length<60))||(/\b(to-?do|tasks?|today)\b/.test(first)&&lines.length>=3))k='tasks';
   else if(/\b(launch|project|plan|goal|roadmap|milestone|steps)\b/.test(low))k='plan';
   else if(whens.length)k='event';
@@ -1885,7 +1890,7 @@ function agentUI(n,p,d){
     if(prepared){const tx=el('button','',d.classList.contains('ag-txt')?L('Hide what I wrote','Likha hua chhupao'):L('See what I wrote','Jo likha wo dekho'));tx.type='button';tx.onclick=()=>{d.classList.toggle('ag-txt');drawPrep();tvSoon()};lk.append(tx)}
     agMarks()};
   const prepare=()=>{const K=agKind(n);if(!K.pack.length)return;let last=null;K.pack.forEach(pk=>{if(pk.w==='money')return;const e=agAct(n,pk.w,pk.s);if(e.id&&pk.lab){const x=notes.find(q=>q.id===e.id);if(x&&x.type==='timer'){x.text=pk.lab;x.lab=1;const dx=dom(x);if(dx)dx.remove();render(x,true)}}delete e.src;e.at=Date.now();n.trail.push(e);if(e.id)last=e});
-    n.prep=K.k||'event';if(last)fxMark(n,last);save();applyFilter();drawTrail();drawKids();tvSoon();pal(L('Prepared. Check the details before you rely on them.','Tayyar hai. Bharosa karne se pehle ek baar dekh lo.'),true)};
+    n.prep=K.k||'event';if(last)fxMark(n,last);save();applyFilter();drawTrail();drawKids();tvSoon();setTimeout(()=>settle(n),140);pal(L('Prepared. Check the details before you rely on them.','Tayyar hai. Bharosa karne se pehle ek baar dekh lo.'),true)};
   if(AG2){d.classList.add('ag2');if(n.hint)p.style.setProperty('--ph',JSON.stringify(AGPH(n.hint)));else if(n.agent&&!DESK)p.style.setProperty('--ph',JSON.stringify(AGPH('')));{let fb=document.body.classList.contains('fullbar');try{fb=fb||localStorage.getItem('chipzett-fullbar')==='1'||localStorage.getItem('chipzett-agopen')==='1'}catch(e){}if(fb)d.classList.add('ag-ask','ag-txt')}queueMicrotask(()=>{const b=p.querySelector('.body');if(b)b.before(kl)})}
   box.append(pb,hero,mn,stl,kd,lk,mv,line,trl,foot);p.append(box);d.addEventListener('cz-kid',ev=>{openKid=ev.detail;drawKids();tvSoon();setTimeout(()=>{const r=kd.querySelector('.agr.on');if(r)r.scrollIntoView({block:'nearest',behavior:'smooth'})},90)});drawMoves();drawTrail();drawFoot();setTimeout(drawKids,0);addEventListener('cz-ai',()=>{if(d.isConnected){drawMoves();drawFoot()}});
 }
@@ -2331,9 +2336,10 @@ function parse(raw){
 }
 $('#capf').onsubmit=e=>{e.preventDefault();const i=$('#cap');if(!i.value.trim())return;
   const n=parse(i.value);i.value='';
-  if(!isPhone()){const w=board.clientWidth,h=board.clientHeight;n.x=w/2-116+(Math.random()*240-120);n.y=board.scrollTop+Math.max(TOPY+10,h-380-Math.random()*120)}
+  if(DESK&&!isPhone()){const w=board.clientWidth,h=board.clientHeight;n.x=w/2-116+(Math.random()*240-120);n.y=board.scrollTop+Math.max(TOPY+10,h-380-Math.random()*120)}
+  if(!DESK&&n.type==='text'&&!('agent' in n)&&!WS.agent&&!wsNext.agent){try{const K=agKind({type:'text',text:n.text});if(K.k&&K.pack.length)n.agent=true}catch(e){}}
   add(n,true);
-  pal(n.type==='timer'?L(`Okay, I will shout in ${fmt(n.total)}.`,`Theek hai, ${fmt(n.total)} baad chillaunga.`):n.type==='todo'?L(`Made a list of ${n.items.length} tasks.`,`${n.items.length} kaam ki list bana di.`):rnd(['Chipka diya!','Note pakad liya, tension mat le.','Likh liya boss.']));
+  if(DESK||n.type!=='text')pal(n.type==='timer'?L(`Okay, I will shout in ${fmt(n.total)}.`,`Theek hai, ${fmt(n.total)} baad chillaunga.`):n.type==='todo'?L(`Made a list of ${n.items.length} tasks.`,`${n.items.length} kaam ki list bana di.`):rnd(['Chipka diya!','Note pakad liya, tension mat le.','Likh liya boss.']));
 };
 const sb=el('button','sw');sb.type='button';sb.id='style';sb.title=tr('Naye note ka rang aur texture');sb.setAttribute('aria-label','Naye note ka rang aur texture');sb.style.cssText='--c:'+def.color+';width:26px;height:26px;border:2px solid #fff';
 sb.onclick=()=>pk?closePicker():openPicker(sb,def,st=>{Object.assign(def,st);sb.style.setProperty('--c',st.color);$('#pal').className='blob av-'+st.face;save()});$('#sws').append(sb);
@@ -2700,6 +2706,7 @@ function tvLayout(){
   if(v==='day'){
     if(WS.date===t){const old=notes.filter(n=>n.day&&n.day<t);if(old.length){const c=el('div','tvcarry');c.append(el('span',null,L(`${old.length} note${old.length>1?'s are':' is'} still on earlier days.`,`${old.length} note pichhle dino mein pade hain.`)));
       const b=btn(L('Bring to today','Aaj mein le aao'),'',()=>{old.forEach(n=>n.day=t);save();notes.forEach(n=>{const d=dom(n);if(d)paint(d,n)});applyFilter()});b.classList.add('wide','go');c.append(b);if(!phone)c.style.width=W+'px';tv.append(c)}}
+    {const loose=WS.date===t?notes.filter(n=>!n.day&&!covered(n)&&!tucked(n)&&n.made&&dkey(new Date(n.made))===t):[];if(loose.length){const c=el('div','tvcarry');c.append(el('span',null,L(`${loose.length} note${loose.length>1?'s':''} written today ${loose.length>1?'are':'is'} on the wall without a day.`,`Aaj likhe ${loose.length} note wall pe bina din ke hain.`)));const b=btn(L('Show here','Yahan dikhao'),'',()=>{loose.forEach(n=>n.day=t);save();notes.forEach(n=>{const d=dom(n);if(d)paint(d,n)});applyFilter()});b.classList.add('wide','go');c.append(b);if(!phone)c.style.width=W+'px';tv.append(c)}}
     if(!vis.length)tv.append(el('p','tvempty',L('Nothing on this day yet. Write a note below and it lands here.','Is din abhi kuch nahi. Neeche note likho, yahin aayega.')));
     if(!phone){const y0=top+nav.offsetHeight+(tv.querySelector('.tvcarry')?66:22),cw=260,cols=Math.max(1,Math.min(Math.floor((W-40)/cw),Math.max(2,Math.min(vis.length,4)))),off=(W-cols*cw)/2+14,hs=Array(cols).fill(y0);
       vis.forEach(n=>{const c=hs.indexOf(Math.min(...hs));put(n,off+c*cw,hs[c]);hs[c]+=dom(n).offsetHeight+26});tv.style.height=Math.max(...hs)+120+'px'}
@@ -3541,7 +3548,7 @@ function wsRender(){
   /* spaces */
   seg.textContent='';segw.style.display=PROFILE?'':'none';pOut.style.display=PROFILE?'':'none';
   if(PROFILE)[['',L('All','Sab')],['personal',L('Personal','Personal')],['work',L('Work','Kaam')]].forEach(([k,t])=>{const b=el('button',null,t);b.type='button';b.setAttribute('aria-pressed',WS.space===k);b.onclick=()=>{WS.space=k;applyFilter()};seg.append(b)});
-  {const vs=wsEls.vseg;vs.textContent='';[['all',L('Wall','Wall')],['day',L('Today','Aaj')],['week',L('Week','Hafta')],['month',L('Month','Mahina')],['year',L('Year','Saal')]].forEach(([k,t])=>{const b=el('button');b.type='button';b['textContent']=t;b.setAttribute('aria-pressed',WS.view===k);b.onclick=()=>tvGo(k,k==='day'?TODAY():WS.date);vs.append(b)})}
+  {const vs=wsEls.vseg;vs.textContent='';[['all',L('Wall','Wall')],['day',L('Today','Aaj')],['week',L('Week','Hafta')],['month',L('Month','Mahina')]].forEach(([k,t])=>{const b=el('button');b.type='button';b['textContent']=t;b.setAttribute('aria-pressed',WS.view===k||(k==='month'&&WS.view==='year'));b.onclick=()=>tvGo(k,k==='day'?TODAY():WS.date);vs.append(b)})}
   ag.setAttribute('aria-pressed',WS.agent);ag.title=L('Show only agentic notes','Sirf agentic notes dikhao');
   bAg.setAttribute('aria-pressed',wsNext.agent);
   /* profile button */
