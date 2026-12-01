@@ -633,7 +633,7 @@ body.ws[data-tod=night]{--glow:rgba(84,110,255,.42);--glow2:rgba(94,242,192,.09)
 .wday{position:fixed;left:0;right:0;top:0;height:2px;z-index:7;pointer-events:none;background:rgba(255,255,255,.06)}
 .wday i{display:block;height:100%;width:var(--dp,0%);background:linear-gradient(90deg,var(--mint),var(--mango) 60%,var(--pink));border-radius:0 2px 2px 0;box-shadow:0 0 10px rgba(255,201,60,.7)}
 body.w-light .wdate{color:#1b1430;opacity:.07}body.w-light .wframe{box-shadow:inset 0 0 0 1px rgba(27,20,48,.1),inset 0 0 140px rgba(27,20,48,.16)}body.w-light .wframe::after{background:linear-gradient(transparent,rgba(27,20,48,.16))}
-body.tv-week .wdate,body.tv-month .wdate{display:none}
+body.tv-week .wdate,body.tv-month .wdate,body.tv-year .wdate{display:none}
 html.desk .wframe,html.desk .wdate,html.desk .wday{display:none}
 @media (max-width:760px){.wdate{left:14px;bottom:86px;font-size:72px}.wframe::before{display:none}}
 body.ws .ztop{padding:12px 22px 12px;gap:10px;background:rgba(13,10,27,.92);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 14px 30px -24px #000}
@@ -686,6 +686,42 @@ body.ws .zbar .zadd{background:var(--mango);border-radius:13px;font-size:14.500p
 .tvc.now header b{color:var(--mango)}
 .tvc.none{border-style:dashed;background:rgba(255,255,255,.02)}
 .tvc.over{background:rgba(94,242,192,.12);border-color:var(--mint)}
+/* Year view */
+body.tv-year .zwel{display:none}
+.yseg{display:flex;background:rgba(255,255,255,.08);border-radius:12px;padding:3px;margin-left:6px}.yseg button{font:600 12.5px var(--ui);padding:7px 12px;border-radius:9px;border:0;background:none;color:inherit;opacity:.7;cursor:pointer}.yseg button[aria-pressed=true]{background:#fff;color:#1b1430;opacity:1}
+body.w-light .yseg{background:rgba(27,20,48,.08)}body.w-light .yseg button[aria-pressed=true]{background:#1b1430;color:#fff}
+.yv{position:sticky;left:0;margin:16px auto 0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:start;font-family:var(--ui);color:#1b1430;padding-bottom:20px}
+.yva,.yvb{display:grid;gap:14px;min-width:0}.yfoot{grid-column:1/-1;margin:2px 4px 0;font:500 12px/1.45 var(--ui);color:#a99ad6}body.w-light .yfoot{color:#5c5280}
+.yc{border-radius:22px;padding:16px 16px 15px;background:#fff6dc;min-width:0;box-shadow:0 24px 40px -30px rgba(0,0,0,.8)}
+.yc h4{margin:0 0 10px;font:700 10.5px var(--ui);letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.yring{--f:0;--rc:#1b1430;width:46px;height:46px;border-radius:50%;flex:none;background:conic-gradient(var(--rc) calc(var(--f)*1turn),rgba(27,20,48,.15) 0);-webkit-mask:radial-gradient(circle,transparent 15px,#000 16px);mask:radial-gradient(circle,transparent 15px,#000 16px);transition:background .4s}
+.yhero{background:linear-gradient(150deg,#2b2152,#1a1533);color:#fff;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:14px;flex-wrap:wrap}.yhero .yring{--rc:#ffd66b;width:58px;height:58px;background:conic-gradient(var(--rc) calc(var(--f)*1turn),rgba(255,255,255,.14) 0);-webkit-mask:radial-gradient(circle,transparent 20px,#000 21px);mask:radial-gradient(circle,transparent 20px,#000 21px)}
+.yht{flex:1;min-width:150px}.yht b{display:block;font:700 23px/1.15 var(--ui);letter-spacing:-.02em}.yht span{display:block;margin-top:4px;font:500 13.5px/1.4 var(--ui);color:#cfc5ee}
+.yadd{font:700 14.5px var(--ui);padding:13px 18px;border-radius:14px;border:0;background:#ffd66b;color:#1b1430;cursor:pointer;flex:none;transition:transform .15s}.yadd:active,.ymini:active,.ym:active,.yplus:active{transform:scale(.96)}
+.ymo{background:#1d1736;color:#fff;border:1px solid rgba(255,255,255,.1)}.ymo h4 i{font-style:normal;display:flex;gap:10px;text-transform:none;letter-spacing:0;font-weight:500;font-size:11.5px}.ymo h4 u{text-decoration:none;display:flex;align-items:center;gap:4px}.ymo h4 u::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k)}
+.ymg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.ym{border:0;border-radius:13px;background:rgba(255,255,255,.07);padding:9px 7px 8px;min-height:68px;text-align:left;color:#d9d0f3;cursor:pointer;font-family:var(--ui);display:flex;flex-direction:column;gap:6px;transition:transform .15s,background .2s}.ym b{font:600 12.5px var(--ui)}.ym p{margin:0;display:flex;flex-wrap:wrap;gap:3px;min-height:7px}.ym p i{width:7px;height:7px;border-radius:50%}.ym em{font:600 9.5px var(--ui);font-style:normal;opacity:.7;margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ym.now{box-shadow:inset 0 0 0 1.5px #ffd66b}.ym.sel{background:#fff;color:#1b1430}
+.yls{background:none;box-shadow:none;padding:0}.yls h4{color:#a99ad6;opacity:1;margin:2px 4px 9px}body.w-light .yls h4{color:#5c5280}
+.yr{display:flex;align-items:center;gap:11px;background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:8px;cursor:default;box-shadow:0 14px 26px -22px rgba(0,0,0,.7)}.yr[role=button]{cursor:pointer}
+.yk{width:7px;height:34px;border-radius:4px;flex:none}.yd{width:38px;text-align:center;flex:none}.yd b{display:block;font:700 19px/1 var(--ui)}.yd small{font:600 10px var(--ui);letter-spacing:.1em;text-transform:uppercase;opacity:.55}
+.yx{flex:1;min-width:0}.yx b{display:block;font:600 14.5px/1.25 var(--ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.yx span{display:block;font:500 12px/1.35 var(--ui);opacity:.62}.yr>em{font:700 13.5px var(--ui);font-style:normal;white-space:nowrap}
+.yt{width:26px;height:26px;border-radius:50%;border:2px solid #1b1430;background:none;flex:none;cursor:pointer;position:relative;transition:background .2s,transform .2s}.yt[aria-pressed=true]{background:#1b1430;transform:scale(1.06)}.yt[aria-pressed=true]::after{content:"";position:absolute;left:8px;top:4px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.yr.done .yx b{text-decoration:line-through;opacity:.5}.yr.done>em{opacity:.45}.yr.late .yd b{color:#d2365f}
+.ye{margin:0;font:500 13px/1.45 var(--ui);opacity:.7}.yls .ye{color:#cfc5ee;opacity:1;margin:0 4px 6px}body.w-light .yls .ye{color:#5c5280}
+.ygo{background:#cdbcff}.yg{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid rgba(27,20,48,.12);cursor:pointer}.yg:first-of-type{border-top:0;padding-top:0}
+.yp{font:700 11px var(--ui);font-style:normal;padding:5px 9px;border-radius:99px;white-space:nowrap;background:rgba(255,255,255,.6)}.yp.ok{background:#1b1430;color:#fff}.yp.beh{background:#ffe1ea;color:#a11d45}
+.yplus{width:32px;height:32px;border-radius:11px;border:0;background:#1b1430;color:#fff;font:500 20px/1 var(--ui);flex:none;cursor:pointer;transition:transform .15s}
+.ymini{margin-top:11px;font:700 13px var(--ui);padding:10px 14px;border-radius:12px;border:1.5px solid rgba(27,20,48,.8);background:none;color:#1b1430;cursor:pointer;transition:transform .15s}
+.ymn{background:#ffd66b}.ylv{background:#7df0c6}.ybig{display:block;font:700 26px/1.1 var(--ui);letter-spacing:-.02em}.ybig small{font:500 13px var(--ui);opacity:.65;letter-spacing:0}
+.ybars{display:flex;align-items:flex-end;gap:5px;height:72px;margin:12px 0 4px}.ybars i{flex:1;border-radius:4px 4px 0 0;background:#1b1430;opacity:.82;min-height:3px}.ybars i.hi{background:#e23f72;opacity:1}.yax{display:flex;gap:5px;font:500 9.5px var(--ui);opacity:.55}.yax span{flex:1;text-align:center}
+.yrow{display:flex;justify-content:space-between;gap:10px;font:500 13px var(--ui);padding:8px 0 0;margin-top:8px;border-top:1px solid rgba(27,20,48,.12)}.yrow b{font-weight:700;text-align:right}
+.ybar{height:8px;border-radius:4px;background:rgba(27,20,48,.14);margin:10px 0 2px;overflow:hidden}.ybar i{display:block;height:100%;background:#1b1430;border-radius:4px;transition:width .4s}
+.yed{text-align:left}.yed h3{text-align:center}.yed .pfin{margin-bottom:10px}.yks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.yks button{font:600 13px var(--ui);padding:8px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:none;color:#efeaff;cursor:pointer}.yks button[aria-pressed=true]{background:var(--k);color:#1b1430;border-color:transparent}
+.yf{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}.yfl{display:grid;gap:5px;font:600 11.5px var(--ui);color:rgba(239,234,255,.65);min-width:0}.yfl input,.yfl select{width:100%;min-width:0;font:500 15px var(--ui);padding:11px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;outline:0;color-scheme:dark}
+.yed .pa .ydel{background:none;border-color:rgba(255,120,150,.5);color:#ff9bb5;margin-left:auto}
+@media (max-width:760px){.yv{position:static;display:block;margin:10px 0 0;padding-bottom:110px}.yva{margin-bottom:14px}.yc{border-radius:20px}.yht b{font-size:21px}.yadd{width:100%}.ymo h4 i{gap:8px;font-size:10.5px}.yseg{margin-left:0}.yf{grid-template-columns:1fr 1fr}}
+@media (max-width:380px){.ymo h4 i u:nth-child(n+3){display:none}}
 .tvm{position:sticky;left:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:14px 22px 112px}
 .tvd{font:600 12px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:#a59fc0;padding:0 4px 2px}
 .tvcell{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#f3efff;min-width:0;transition:background .15s,border-color .15s}
@@ -698,7 +734,7 @@ body.ws .zbar .zadd{background:var(--mango);border-radius:13px;font-size:14.500p
 .tvchip{font:600 11.500px/1.5 var(--ui);padding:1px 7px;border-radius:6px;background:color-mix(in srgb,var(--c) 86%,#fffaf0);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.tv-on .note{transform:none}
 body.tv-on .note .rz{display:none}
-body.tv-month .pal .say{display:none}
+body.tv-month .pal .say,body.tv-year .pal .say{display:none}
 .paper>.dayp{position:absolute;top:-10px;right:14px;z-index:2;font:600 10.500px var(--ui);padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--tk,var(--c));box-shadow:0 4px 10px -3px rgba(0,0,0,.5)}
 .note.is-agent .paper>.dayp{right:40px}
 body.tv-day .dayp,body.tv-week .dayp{display:none}
@@ -1557,7 +1593,7 @@ if(DESK)VIEW='free';
 const spaceOf=n=>n.space||((n.cat==='work'||n.cat==='career')?'work':'personal');
 const inCat=(n,k)=>k==='quick'?!n.cat:n.cat===k;
 const tucked=n=>!DESK&&!!n.from&&!n.out&&notes.some(x=>x.id===n.from&&x.agent);
-const isHid=n=>tucked(n)||(!!activeCat&&!inCat(n,activeCat))||(!!WS.space&&spaceOf(n)!==WS.space)||(WS.agent&&!n.agent)||(WS.daily&&!DAILY.has(n.type))||(WS.view==='day'&&n.day!==WS.date)||(WS.view==='week'&&!!n.day&&(n.day<monday(WS.date)||n.day>dadd(monday(WS.date),6)))||WS.view==='month';
+const isHid=n=>tucked(n)||(!!activeCat&&!inCat(n,activeCat))||(!!WS.space&&spaceOf(n)!==WS.space)||(WS.agent&&!n.agent)||(WS.daily&&!DAILY.has(n.type))||(WS.view==='day'&&n.day!==WS.date)||(WS.view==='week'&&!!n.day&&(n.day<monday(WS.date)||n.day>dadd(monday(WS.date),6)))||WS.view==='month'||WS.view==='year';
 const isPhone=()=>VIEW==='tidy'||matchMedia('(max-width:640px)').matches;
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -2394,7 +2430,7 @@ async function shopFind(n,redraw){if(DESK||n._busy)return;const list=(n.items||[
 const AGPH=k=>({meeting:L('Who it was with, what was agreed, what is next and when','Kiske saath, kya tay hua, aage kya aur kab'),trip:L('Flight or hotel, the date and time, the booking reference','Flight ya hotel, tareekh aur samay, booking reference'),money:L('What it is for, the amounts, who pays, when it is due','Kis cheez ka, kitna, kaun dega, kab tak'),plan:L('The goal, then the steps, one per line','Lakshya, phir kadam, har line me ek'),event:L('What, and when. For example: Dentist on Tuesday at 4 pm','Kya aur kab. Jaise: Dentist Tuesday 4 pm'),'':L('Write anything','Kuch bhi likho')})[k||''];
 function openNew(){if(DESK)return;const old=$('.pnew');if(old){old._close();return}const o=el('div','pnew'),sh=el('div','pnsh'),I=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',L('New note','Naya note'));
   const close=()=>{o.classList.remove('on');removeEventListener('keydown',key,true);setTimeout(()=>o.remove(),220)},key=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};o._close=close;addEventListener('keydown',key,true);o.addEventListener('pointerdown',e=>{if(e.target===o)close()});
-  const make=(o2,focus)=>{close();if(WS.view==='month')tvGo('day',TODAY());const n=add(Object.assign({day:WS.view==='day'?WS.date:TODAY(),face:'none'},o2),true);n.fresh=1;applyFilter();setTimeout(()=>{const d=dom(n);if(!d)return;noteOpen(d);const t=d.querySelector(focus||'.body');if(t)setTimeout(()=>{try{t.focus()}catch(e){}},60)},40)};
+  const make=(o2,focus)=>{close();if(WS.view==='month'||WS.view==='year')tvGo('day',TODAY());const n=add(Object.assign({day:WS.view==='day'?WS.date:TODAY(),face:'none'},o2),true);n.fresh=1;applyFilter();setTimeout(()=>{const d=dom(n);if(!d)return;noteOpen(d);const t=d.querySelector(focus||'.body');if(t)setTimeout(()=>{try{t.focus()}catch(e){}},60)},40)};
   sh.append(el('i','pngr'),el('h2','',L('New note','Naya note')));
   const q=el('button','pnq');q.type='button';const qt=el('span');qt.append(el('b','',L('Quick note','Quick note')),el('small','',L('Just write. It works out the rest.','Bas likho. Baaki ye samajh lega.')));q.append(qt);q.insertAdjacentHTML('beforeend',I('<path d="M5 12h14M13 6l6 6-6 6"/>'));q.onclick=()=>make({text:'',agent:true});sh.append(q);
   sh.append(el('h4','',L('Or start with a shape','Ya ek roop chuno')));const g=el('div','png');
@@ -2469,22 +2505,127 @@ const ZI={tidy:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" wi
    for you without touching their saved place on the wall; Month is a calendar that opens a day. */
 const tv=el('div','tv');let tvT=0;
 function tvSoon(){if(WS.view==='all'||DESK)return;cancelAnimationFrame(tvT);tvT=requestAnimationFrame(tvLayout)}
+/* Year: payments, investments, leave, must-dos and goals for one year, in one view. Kept on this device in its own store. */
+const YR_KEY='chipzett-year',YR_C={pay:'#ffd66b',inv:'#cdbcff',leave:'#7df0c6',todo:'#ff8fb1',hol:'#8fd6ff'},YR_MON='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');let YRSEL=-1;
+/* public holidays: Malaysia federal list and India central gazetted list for 2027; * = date can still change */
+const YR_HOL={MY:{'2026-12-25':'Christmas Day','2027-01-01':"New Year's Day (most states)",'2027-02-06':'Chinese New Year','2027-02-07':'Chinese New Year, day 2','2027-03-10':'Hari Raya Puasa*','2027-03-11':'Hari Raya Puasa, day 2*','2027-05-01':'Labour Day','2027-05-17':'Hari Raya Qurban*','2027-05-18':'Hari Raya Qurban, day 2*','2027-05-20':'Wesak Day','2027-06-06':'Awal Muharam','2027-06-07':"Agong's Birthday",'2027-08-15':'Maulidur Rasul','2027-08-31':'National Day','2027-09-16':'Malaysia Day','2027-10-28':'Deepavali*','2027-12-25':'Christmas Day'},
+  IN:{'2026-12-25':'Christmas Day','2027-01-26':'Republic Day','2027-03-10':'Id-ul-Fitr','2027-03-23':'Holi','2027-03-26':'Good Friday','2027-04-15':'Ram Navami','2027-04-19':'Mahavir Jayanti','2027-05-17':'Id-ul-Zuha (Bakrid)','2027-05-20':'Buddha Purnima','2027-06-16':'Muharram','2027-08-15':'Independence Day','2027-08-25':'Janmashtami','2027-10-02':'Gandhi Jayanti','2027-10-09':'Dussehra','2027-10-29':'Diwali','2027-11-14':"Guru Nanak's Birthday",'2027-12-25':'Christmas Day'}};
+function yrGet(){let v=null;try{v=JSON.parse(localStorage.getItem(YR_KEY)||'null')}catch(e){}v=v&&typeof v==='object'?v:{};v.items=Array.isArray(v.items)?v.items.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.d||'')):[];v.goals=Array.isArray(v.goals)?v.goals.filter(x=>x&&x.t):[];v.leave=+v.leave>0?+v.leave:0;
+  if(typeof v.hol!=='string'){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}v.hol=/Kuala_Lumpur|Kuching/.test(tz)?'MY':/Kolkata|Calcutta/.test(tz)?'IN':''}return v}
+function yrSet(v){try{localStorage.setItem(YR_KEY,JSON.stringify(v))}catch(e){}}
+const yrCur=()=>{const c=shopPref().cur;return {MYR:'RM',INR:'₹',USD:'$',SGD:'S$',EUR:'€',GBP:'£'}[c]||c};
+const yrId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),yrDay=(Y,m,d)=>dkey(new Date(Y,m,Math.min(d,new Date(Y,m+1,0).getDate())));
+function yrOcc(v,Y){const out=[];v.items.forEach(it=>{const d0=dparse(it.d);if(it.rep==='m'){for(let m=0;m<12;m++){const k=yrDay(Y,m,d0.getDate());if(k>=it.d)out.push({it,k})}}else if(it.rep==='y'){const k=yrDay(Y,d0.getMonth(),d0.getDate());if(k>=it.d)out.push({it,k})}else if(d0.getFullYear()===Y)out.push({it,k:it.d})});
+  notes.forEach(n=>{if(n.rem&&!covered(n)){const d=new Date(n.rem);if(d.getFullYear()===Y)out.push({note:n,k:dkey(d)})}});return out.sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0)}
+const yrOff=(k,H)=>{const w=dparse(k).getDay();return w===0||w===6||!!H[k]};
+function yrLeave(it,H){const e=it.e&&it.e>=it.d?it.e:it.d;let n=0,k=it.d,g=0;while(k<=e&&g++<90){if(!yrOff(k,H))n++;k=dadd(k,1)}let a=it.d,b=e;g=0;while(yrOff(dadd(a,-1),H)&&g++<12)a=dadd(a,-1);g=0;while(yrOff(dadd(b,1),H)&&g++<12)b=dadd(b,1);return{n,e,span:Math.round((dparse(b)-dparse(a))/864e5)+1}}
+function yrParse(s,Y){const o={cut:[]},M='(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*',R='(?:\\s*(?:-|–|to)\\s*(\\d{1,2}))?';let m=s.match(new RegExp('\\b(\\d{1,2})'+R+'\\s*'+M+'\\b','i')),mi,d1,d2;
+  if(m){d1=+m[1];d2=+m[2]||0;mi=YR_MON.indexOf(m[3].toLowerCase())}else{m=s.match(new RegExp('\\b'+M+'\\s+(\\d{1,2})'+R+'\\b','i'));if(m){mi=YR_MON.indexOf(m[1].toLowerCase());d1=+m[2];d2=+m[3]||0}}
+  if(m&&d1>=1&&d1<=31){o.d=yrDay(Y,mi,d1);if(d2>d1&&d2<=31)o.e=yrDay(Y,mi,d2);o.cut.push(m[0])}
+  const a=s.match(/(?:rm|rs\.?|inr|myr|usd|sgd|₹|\$|€|£)\s*([\d,]+(?:\.\d+)?)\s*(k\b)?/i);if(a){const x=parseFloat(a[1].replace(/,/g,''))*(a[2]?1000:1);if(x>0){o.amt=x;o.cut.push(a[0])}}
+  const r=s.match(/\b(every month|monthly|har mahine)\b/i),y=s.match(/\b(every year|yearly|annually|annual|har saal)\b/i);if(r){o.rep='m';o.cut.push(r[0])}else if(y){o.rep='y';o.cut.push(y[0])}
+  o.k=/\b(leave|chhutti|vacation|days? off)\b/i.test(s)?'leave':/\b(sip|invest\w*|mutual fund|fixed deposit|fd|epf|ppf|asb|nps)\b/i.test(s)?'inv':o.amt?'pay':s.trim().length>2?'todo':'';
+  let t=s;o.cut.forEach(c=>{t=t.replace(c,' ')});o.t=t.replace(/\s+(on|by|at|of|ko)\s*$/i,' ').replace(/[\s,·:-]+$/,'').replace(/\s{2,}/g,' ').trim();return o}
+function yrEdit(V,it,again,Y){const isNew=!it,{b,close}=pssBox(),t0=TODAY(),D=it?Object.assign({},it):{k:'pay',d:+t0.slice(0,4)===Y?t0:Y+'-01-01',rep:''},touched={};b.classList.add('yed');
+  const KS=[['pay',L('Payment','Payment')],['inv',L('Investment','Investment')],['leave',L('Leave','Chhutti')],['todo',L('Must do','Zaroori kaam')]];
+  const h=el('h3',null,isNew?L('Add to the year','Saal mein jodo'):L('Change it','Badlo')),tx=document.createElement('input'),ks=el('div','yks'),f=el('div','yf'),pa=el('div','pa'),ok=el('button','go',L('Save','Save')),no=el('button',null,L('Cancel','Rehne do')),hint=el('small',null,L('Type it the way you would say it: "Car insurance 15 Jan RM 1,240". The date and amount fill in by themselves.','Jaise bolte ho waise likho: "Car insurance 15 Jan RM 1,240". Tareekh aur rakam khud bhar jaate hain.'));
+  tx.type='text';tx.className='pfin';tx.maxLength=80;tx.value=D.t||'';tx.placeholder=L('Car insurance 15 Jan RM 1,240','Car insurance 15 Jan RM 1,240');tx.setAttribute('aria-label',L('What is it','Kya hai'));
+  const inp=(type,lab,val,key)=>{const w=el('label','yfl'),i=document.createElement('input');i.type=type;if(type==='number'){i.inputMode='decimal';i.min='0';i.step='any'}i.value=val==null?'':val;i.oninput=()=>{touched[key]=1};w.append(el('span',null,lab),i);return{w,i}};
+  const d1=inp('date',L('Date','Tareekh'),D.d,'d'),d2=inp('date',L('Until','Kab tak'),D.e||'','e'),am=inp('number',L('Amount','Rakam')+' ('+yrCur()+')',D.amt||'','amt'),rw=el('label','yfl'),rs=document.createElement('select');
+  [['',L('Once','Ek baar')],['m',L('Every month','Har mahine')],['y',L('Every year','Har saal')]].forEach(([v,x])=>{const o=document.createElement('option');o.value=v;o['textContent']=x;rs.append(o)});rs.value=D.rep||'';rs.onchange=()=>{touched.rep=1};rw.append(el('span',null,L('Repeats','Dohrana')),rs);
+  const draw=()=>{ks.textContent='';KS.forEach(([k,x])=>{const c=el('button',null,x);c.type='button';c.style.setProperty('--k',YR_C[k]);c.setAttribute('aria-pressed',D.k===k);c.onclick=()=>{D.k=k;touched.k=1;draw()};ks.append(c)});
+    f.textContent='';f.append(d1.w);if(D.k==='leave')f.append(d2.w);else{if(D.k!=='todo')f.append(am.w);f.append(rw)}};
+  tx.oninput=()=>{const P=yrParse(tx.value,+(d1.i.value||D.d).slice(0,4)||Y);if(P.d&&!touched.d)d1.i.value=P.d;if(P.e&&!touched.e)d2.i.value=P.e;if(P.amt&&!touched.amt)am.i.value=P.amt;if(P.rep&&!touched.rep)rs.value=P.rep;if(P.k&&!touched.k&&P.k!==D.k){D.k=P.k;draw()}};
+  ok.type=no.type='button';no.onclick=close;
+  ok.onclick=()=>{const P=yrParse(tx.value,Y),title=(P.t||tx.value).trim().slice(0,80),d=d1.i.value;if(!title||!/^\d{4}-\d{2}-\d{2}$/.test(d)){tx.focus();return}
+    const N={id:D.id||yrId(),t:title,k:D.k,d,done:D.done||{}};if(D.k==='leave'){if(d2.i.value>d)N.e=d2.i.value}else{const a=parseFloat(am.i.value);if(D.k!=='todo'&&a>0)N.amt=a;if(rs.value)N.rep=rs.value}
+    const i=V.items.findIndex(x=>x.id===N.id);if(i>=0)V.items[i]=N;else V.items.push(N);yrSet(V);close();if(+d.slice(0,4)!==Y){WS.date=d;YRSEL=-1}again()};
+  pa.append(ok,no);if(!isNew){const del=el('button','ydel',L('Remove','Hatao'));del.type='button';del.onclick=()=>{V.items=V.items.filter(x=>x.id!==D.id);yrSet(V);close();again()};pa.append(del)}
+  draw();b.append(h,tx,ks,f,pa);if(isNew)b.append(hint);setTimeout(()=>tx.focus(),60)}
+function yrGoal(V,g,again){const isNew=!g,{b,close}=pssBox(),h=el('h3',null,isNew?L('A goal for the year','Saal ka ek goal'):stClip(g.t,40)),tx=document.createElement('input'),f=el('div','yf'),pa=el('div','pa'),ok=el('button','go',L('Save','Save')),no=el('button',null,L('Cancel','Rehne do'));b.classList.add('yed');
+  const inp=(type,lab,val,ph)=>{const w=el('label','yfl'),i=document.createElement('input');i.type=type;if(type==='number'){i.inputMode='decimal';i.min='0';i.step='any'}i.value=val==null?'':val;if(ph)i.placeholder=ph;w.append(el('span',null,lab),i);return{w,i}};
+  tx.type='text';tx.className='pfin';tx.maxLength=60;tx.value=g?g.t:'';tx.placeholder=L('Read 12 books','12 kitaabein padhna');tx.setAttribute('aria-label',L('Goal','Goal'));
+  const tg=inp('number',L('Target','Target'),g?g.target:'','12'),cu=inp('number',L('Now at','Abhi tak'),g?g.cur:0),un=inp('text',L('Counted in','Kis mein'),g?g.unit:'',L('books, km, RM','kitaabein, km, RM'));un.i.maxLength=14;
+  if(isNew)tx.oninput=()=>{const m=tx.value.match(/(?:(rm|rs\.?|₹|\$)\s*)?([\d,]+(?:\.\d+)?)\s*(k\b)?\s*([a-z]{2,12})?/i);if(m&&!tg.i.dataset.t){tg.i.value=parseFloat(m[2].replace(/,/g,''))*(m[3]?1000:1);if(!un.i.dataset.t)un.i.value=m[1]?m[1].toUpperCase().replace('.',''):(m[4]||'')}};tg.i.oninput=()=>{tg.i.dataset.t=1};un.i.oninput=()=>{un.i.dataset.t=1};
+  f.append(tg.w,cu.w,un.w);ok.type=no.type='button';no.onclick=close;
+  ok.onclick=()=>{const t=tx.value.trim(),target=parseFloat(tg.i.value);if(!t||!(target>0)){(t?tg.i:tx).focus();return}const N={id:g?g.id:yrId(),t,target,cur:Math.max(0,parseFloat(cu.i.value)||0),unit:un.i.value.trim()};const was=g&&g.cur>=g.target;
+    const i=V.goals.findIndex(x=>x.id===N.id);if(i>=0)V.goals[i]=N;else V.goals.push(N);yrSet(V);close();again();if(N.cur>=N.target&&!was)pal(L('Goal reached. That one is yours.','Goal poora. Yeh tumhara hai.'),true)};
+  pa.append(ok,no);if(!isNew){const del=el('button','ydel',L('Remove','Hatao'));del.type='button';del.onclick=()=>{V.goals=V.goals.filter(x=>x.id!==g.id);yrSet(V);close();again()};pa.append(del)}
+  b.append(h,tx,f,pa);setTimeout(()=>(isNew?tx:cu.i).focus(),60)}
+function yrPrefs(V,again){const {b,close}=pssBox(),h=el('h3',null,L('Leave and holidays','Chhutti aur holidays')),f=el('div','yf'),lw=el('label','yfl'),li=document.createElement('input'),hw=el('label','yfl'),hs=document.createElement('select'),pa=el('div','pa'),ok=el('button','go',L('Save','Save')),no=el('button',null,L('Cancel','Rehne do')),sm=el('small',null,L('Holidays are the national list for 2027. Dates marked * can still change, and your state or employer may differ.','Holidays 2027 ki national list se hain. * wali tareekh badal sakti hai, aur tumhare state ya company mein alag ho sakta hai.'));b.classList.add('yed');
+  li.type='number';li.inputMode='numeric';li.min='0';li.max='365';li.value=V.leave||'';li.placeholder='16';lw.append(el('span',null,L('Leave days you get in a year','Saal mein kitni chhutti milti hai')),li);
+  [['',L('None','Koi nahi')],['MY','Malaysia'],['IN','India']].forEach(([v,x])=>{const o=document.createElement('option');o.value=v;o['textContent']=x;hs.append(o)});hs.value=V.hol||'';hw.append(el('span',null,L('Public holidays','Public holidays')),hs);
+  ok.type=no.type='button';no.onclick=close;ok.onclick=()=>{V.leave=Math.max(0,Math.min(365,parseFloat(li.value)||0));V.hol=hs.value;yrSet(V);close();again()};f.append(lw,hw);pa.append(ok,no);b.append(h,f,pa,sm)}
+function yearDraw(phone,W,y0){
+  const V=yrGet(),t=TODAY(),Y=+WS.date.slice(0,4),occ=yrOcc(V,Y),H=YR_HOL[V.hol]||{},cur=yrCur(),money=x=>cur+(cur.length>1?' ':'')+Math.round(x).toLocaleString('en'),again=()=>tvLayout();
+  const MN=(i,long)=>dfmt(dkey(new Date(Y,i,1)),{month:long?'long':'short'}),card=(cls,ttl)=>{const c=el('section','yc '+cls);if(ttl)c.append(el('h4',null,ttl));return c},ring=(f,c)=>{const r=el('i','yring');r.style.setProperty('--f',Math.max(0,Math.min(1,f)));if(c)r.style.setProperty('--rc',c);return r};
+  const yv=el('div','yv'),A=el('div','yva'),Bc=el('div','yvb'),isDone=o=>!!(o.it&&o.it.done&&o.it.done[o.k]);
+  const start=new Date(Y,0,1),days=Math.round((new Date(Y+1,0,1)-start)/864e5),ty=+t.slice(0,4),dn=Y<ty?days:Y>ty?0:Math.round((dparse(t)-start)/864e5)+1,frac=dn/days;
+  const mine=occ.filter(o=>o.it),past=mine.filter(o=>o.k<=t),kept=past.filter(isDone).length,reached=V.goals.filter(g=>g.cur>=g.target).length,empty=!V.items.length&&!V.goals.length;
+  /* the year so far */
+  {const c=card('yhero'),x=el('div','yht'),add=el('button','yadd',L('Add to the year','Saal mein jodo'));add.type='button';add.onclick=()=>yrEdit(V,null,again,Y);
+    const big=Y>ty?L(`${Y} is still ahead`,`${Y} abhi aage hai`):Y<ty?L(`${Y}, done`,`${Y} poora hua`):L(`Day ${dn} of ${days}`,`Din ${dn}, ${days} mein se`);
+    const line=empty?L('Put the year in one place: payments, investments, leave and goals. One line each.','Poora saal ek jagah: payments, investments, chhutti aur goals. Har ek ki ek line.'):[past.length?L(`You kept ${kept} of ${past.length} so far`,`Ab tak ${past.length} mein se ${kept} nibhaye`):L(`${mine.length} thing${mine.length===1?'':'s'} planned`,`${mine.length} cheezein plan mein`),reached?L(`${reached} goal${reached>1?'s':''} reached`,`${reached} goal poore`):''].filter(Boolean).join(' · ');
+    x.append(el('b',null,big),el('span',null,line));c.append(ring(Y===ty?frac:Y<ty?1:0),x,add);A.append(c)}
+  /* twelve months */
+  {const c=card('ymo'),hd=el('h4'),lg=el('i'),g=el('div','ymg');hd.append(document.createTextNode(L('The year','Saal')),lg);[['leave',L('Leave','Chhutti')],['hol',L('Holiday','Holiday')],['pay',L('Money','Paisa')],['todo',L('Must do','Zaroori')]].forEach(([k,x])=>{const u=el('u',null,x);u.style.setProperty('--k',YR_C[k]);lg.append(u)});c.textContent='';c.append(hd);
+    for(let m=0;m<12;m++){const pre=Y+'-'+String(m+1).padStart(2,'0'),b=el('button','ym'+(pre===t.slice(0,7)?' now':'')+(YRSEL===m?' sel':'')),dots=el('p'),list=occ.filter(o=>o.k.slice(0,7)===pre),hol=Object.keys(H).filter(k=>k.slice(0,7)===pre);b.type='button';b.append(el('b',null,MN(m)));
+      const ks=[...hol.map(()=>'hol'),...list.map(o=>o.it?(o.it.k==='inv'?'pay':o.it.k):'todo')];ks.slice(0,8).forEach(k=>{const d=el('i');d.style.background=YR_C[k];dots.append(d)});b.append(dots);const sum=list.reduce((a,o)=>a+(o.it&&o.it.amt&&o.it.k!=='leave'?o.it.amt:0),0);if(sum)b.append(el('em',null,sum>=1e6?(sum/1e6).toFixed(1).replace('.0','')+'M':sum>=1000?(sum/1000).toFixed(1).replace('.0','')+'k':String(Math.round(sum))));
+      b.setAttribute('aria-pressed',YRSEL===m);b.setAttribute('aria-label',MN(m,true)+', '+ks.length);b.onclick=()=>{YRSEL=YRSEL===m?-1:m;again()};g.append(b)}
+    c.append(g);A.append(c)}
+  /* coming up, or the chosen month */
+  {const c=card('yls',YRSEL>=0?MN(YRSEL,true):Y===ty?L('Coming up','Aage kya hai'):L('In order','Silsilewar')),pre=YRSEL>=0?Y+'-'+String(YRSEL+1).padStart(2,'0'):'';
+    let rows=occ.map(o=>({o,k:o.k}));if(pre||Y!==ty)Object.keys(H).filter(k=>k.slice(0,4)==Y).forEach(k=>rows.push({hol:H[k],k}));else Object.keys(H).filter(k=>k>=t&&k.slice(0,4)==Y).slice(0,1).forEach(k=>rows.push({hol:H[k],k}));
+    rows=rows.filter(r=>pre?r.k.slice(0,7)===pre:Y===ty?(r.k>=t||(r.o&&r.o.it&&!isDone(r.o)&&r.k>=dadd(t,-14))):true).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);const total=rows.length;if(!pre)rows=rows.slice(0,phone?6:8);
+    rows.forEach(r=>{const o=r.o,it=o&&o.it,w=el('div','yr'+(it&&isDone(o)?' done':'')+(it&&!isDone(o)&&r.k<t?' late':'')),bar=el('i','yk'),dt=el('div','yd'),x=el('div','yx'),dd=dparse(r.k);bar.style.background=r.hol?YR_C.hol:it?YR_C[it.k]:YR_C.todo;dt.append(el('b',null,String(dd.getDate())),el('small',null,dfmt(r.k,{month:'short'})));
+      const gap=Math.round((dparse(r.k)-dparse(t))/864e5),when=gap===0?L('Today','Aaj'):gap===1?L('Tomorrow','Kal'):gap>1&&gap<60?L(`In ${gap} days`,`${gap} din mein`):gap<0&&gap>-60?L(`${-gap} day${gap===-1?'':'s'} ago`,`${-gap} din pehle`):dfmt(r.k,{weekday:'long'});
+      if(r.hol){x.append(el('b',null,r.hol.replace('*','')),el('span',null,L('Public holiday','Public holiday')+' · '+dfmt(r.k,{weekday:'long'})+(r.hol.endsWith('*')?L(' · date can change',' · tareekh badal sakti hai'):'')));w.append(bar,dt,x)}
+      else if(it){let sub=when;if(it.k==='leave'){const lv=yrLeave(it,H);sub=L(`${lv.n} leave day${lv.n===1?'':'s'}`,`${lv.n} din ki chhutti`)+(lv.span>lv.n?L(` · ${lv.span} days off in a row`,` · lagataar ${lv.span} din off`):'')}else if(it.rep)sub=(it.rep==='m'?L('Every month','Har mahine'):L('Every year','Har saal'))+' · '+when;
+        x.append(el('b',null,it.t),el('span',null,sub));const tick=el('button','yt');tick.type='button';tick.setAttribute('aria-pressed',isDone(o));tick.setAttribute('aria-label',L('Done','Ho gaya'));tick.onclick=e=>{e.stopPropagation();it.done=it.done||{};if(it.done[o.k])delete it.done[o.k];else{it.done[o.k]=1;if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}}yrSet(V);again()};
+        w.append(bar,dt,x);if(it.amt&&it.k!=='leave')w.append(el('em',null,money(it.amt)));w.append(tick);w.tabIndex=0;w.setAttribute('role','button');w.onclick=()=>yrEdit(V,it,again,Y);w.onkeydown=e=>{if(e.key==='Enter')yrEdit(V,it,again,Y)}}
+      else{const n=o.note;x.append(el('b',null,stClip((plainOf(n)||'').split('\n')[0]||L('Note','Note'),44)),el('span',null,L('Reminder on a note','Note ka reminder')+' · '+when));w.append(bar,dt,x);w.tabIndex=0;w.setAttribute('role','button');w.onclick=()=>{tvGo('all');setTimeout(()=>{const d=dom(n);if(d){d.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});d.classList.add('pulse');setTimeout(()=>d.classList.remove('pulse'),1600)}},80)}}
+      c.append(w)});
+    if(!rows.length)c.append(el('p','ye',pre?L('Nothing in this month yet.','Is mahine abhi kuch nahi.'):L('Nothing yet. Add your first payment, leave or must-do.','Abhi kuch nahi. Pehla payment, chhutti ya zaroori kaam jodo.')));
+    else if(!pre&&total>rows.length)c.append(el('p','ye',L(`${total-rows.length} more later in the year. Tap a month to see it.`,`${total-rows.length} aur aage hain. Mahine pe tap karo.`)));A.append(c)}
+  /* goals, with pace against the calendar */
+  {const c=card('ygo',L('Goals','Goals')),add=el('button','ymini',L('Add a goal','Goal jodo'));add.type='button';add.onclick=()=>yrGoal(V,null,again);
+    V.goals.forEach(g=>{const f=g.target>0?g.cur/g.target:0,w=el('div','yg'),x=el('div','yx'),fmt=v=>(+v).toLocaleString('en',{maximumFractionDigits:1}),exp=g.target*frac,need=g.target<=100?Math.floor(exp):exp*.9,pace=g.cur>=need,gapN=Math.ceil(exp-g.cur),doneG=g.cur>=g.target,chip=el('em','yp '+(doneG?'ok':Y!==ty||pace?'on':'beh'),doneG?L('Reached','Poora'):Y!==ty?Math.round(f*100)+'%':pace?L('On pace','Raftaar sahi'):L(`${fmt(gapN)} behind pace`,`${fmt(gapN)} peeche`));
+      x.append(el('b',null,g.t),el('span',null,fmt(g.cur)+L(' of ',' / ')+fmt(g.target)+(g.unit?' '+g.unit:'')));w.append(ring(f,doneG?'#1b1430':''),x,chip);
+      const plus=el('button','yplus','+');plus.type='button';plus.setAttribute('aria-label',L('Add progress','Progress jodo'));plus.onclick=e=>{e.stopPropagation();if(g.target<=100){const was=doneG;g.cur=Math.min(g.target*10,(+g.cur||0)+1);yrSet(V);again();if(g.cur>=g.target&&!was)pal(L('Goal reached. That one is yours.','Goal poora. Yeh tumhara hai.'),true)}else yrGoal(V,g,again)};w.append(plus);w.tabIndex=0;w.setAttribute('role','button');w.onclick=()=>yrGoal(V,g,again);w.onkeydown=e=>{if(e.key==='Enter')yrGoal(V,g,again)};c.append(w)});
+    if(!V.goals.length)c.append(el('p','ye',L('Pick one or two things you want to be true by December. It shows if you are on pace.','Ek-do cheezein chuno jo December tak sach karni hain. Yeh batata hai raftaar sahi hai ya nahi.')));c.append(add);Bc.append(c)}
+  /* money across the year */
+  {const c=card('ymn',L('Money this year','Is saal ka paisa')),by=Array(12).fill(0);let tot=0,inv=0,cnt=0;mine.forEach(o=>{if(o.it.amt&&o.it.k!=='leave'&&o.it.k!=='todo'){by[+o.k.slice(5,7)-1]+=o.it.amt;tot+=o.it.amt;cnt++;if(o.it.k==='inv')inv+=o.it.amt}});
+    if(tot){const mx=Math.max(...by),hi=by.indexOf(mx),big=el('b','ybig'),bars=el('div','ybars'),ax=el('div','yax');big.append(document.createTextNode(money(tot)+' '),el('small',null,L(`committed · ${cnt} payment${cnt===1?'':'s'}`,`tay hai · ${cnt} payments`)));
+      by.forEach((v,i)=>{const bw=el('i',i===hi?'hi':'');bw.style.height=Math.max(4,Math.round(v/mx*100))+'%';bw.title=MN(i)+' '+money(v);bars.append(bw);ax.append(el('span',null,MN(i).slice(0,1)))});c.append(big,bars,ax);
+      const r1=el('div','yrow');r1.append(el('span',null,L('Heaviest month','Sabse bhaari mahina')),el('b',null,MN(hi,true)+' · '+money(mx)));c.append(r1);if(inv){const r2=el('div','yrow');r2.append(el('span',null,L('Of this, invested','Isme se investment')),el('b',null,money(inv)));c.append(r2)}}
+    else c.append(el('p','ye',L('Add rent, insurance, fees or a monthly investment. You will see which months are heavy before they arrive.','Kiraya, insurance, fees ya har mahine ka investment jodo. Kaun sa mahina bhaari hai, pehle se dikh jayega.')));Bc.append(c)}
+  /* leave */
+  {const c=card('ylv',L('Leave','Chhutti')),lv=V.items.filter(i=>i.k==='leave'&&+i.d.slice(0,4)===Y).map(i=>({i,r:yrLeave(i,H)})),used=lv.reduce((a,x)=>a+x.r.n,0),set=el('button','ymini',V.leave?L('Leave and holidays','Chhutti aur holidays'):L('Set your leave days','Apni chhutti ke din daalo'));set.type='button';set.onclick=()=>yrPrefs(V,again);
+    if(V.leave){const left=V.leave-used,big=el('b','ybig'),bar=el('div','ybar'),fi=el('i');big.append(document.createTextNode(String(Math.max(0,left))+' '),el('small',null,L(`of ${V.leave} days left`,`bache, ${V.leave} mein se`)));fi.style.width=Math.min(100,Math.round(used/V.leave*100))+'%';bar.append(fi);c.append(big,bar);if(left<0)c.append(el('p','ye',L(`${-left} more than you get. Check the dates.`,`${-left} din zyada ho gaye. Tareekh dekh lo.`)))}
+    else if(used){const big=el('b','ybig');big.append(document.createTextNode(used+' '),el('small',null,L('leave days planned','din ki chhutti plan mein')));c.append(big)}
+    const nx=lv.filter(x=>x.r.e>=t).sort((a,b)=>a.i.d<b.i.d?-1:1)[0];if(nx){const r=el('div','yrow');r.append(el('span',null,L('Next: ','Agli: ')+dfmt(nx.i.d,{day:'numeric',month:'short'})+(nx.r.e>nx.i.d?' – '+dfmt(nx.r.e,{day:'numeric',month:'short'}):'')),el('b',null,nx.r.span>nx.r.n?L(`${nx.r.span} days off`,`${nx.r.span} din off`):L(`${nx.r.n} day${nx.r.n===1?'':'s'}`,`${nx.r.n} din`)));c.append(r)}
+    const nh=Object.keys(H).filter(k=>k>=t).sort()[0];if(nh){const r=el('div','yrow');r.append(el('span',null,L('Next holiday','Agla holiday')),el('b',null,dfmt(nh,{day:'numeric',month:'short'})+' · '+H[nh].replace('*','')));c.append(r)}
+    if(!V.leave&&!used&&!nh)c.append(el('p','ye',L('Tell it how many leave days you get and it counts what is left. Leave next to a holiday shows how long the break really is.','Batao saal mein kitni chhutti milti hai, yeh bachi hui ginta rahega. Holiday ke saath li chhutti kitni lambi banti hai, yeh bhi dikhata hai.')));c.append(set);Bc.append(c)}
+  yv.append(A,Bc,el('p','yfoot',L('Saved on this device only. It tracks what you enter and does not give investment advice.','Sirf is device pe save hota hai. Jo tum daalte ho wahi track karta hai, investment ki salah nahi deta.')));
+  if(!phone){yv.style.width=Math.min(1120,W-44)+'px'}tv.append(yv);if(!phone)tv.style.height=(y0+yv.offsetHeight+150)+'px'}
 function tvGo(view,date){WS.view=view;if(date)WS.date=date;board.scrollTop=0;board.scrollLeft=0;applyFilter()}
 function tvLayout(){
-  if(DESK)return;const B=document.body,v=WS.view;B.classList.toggle('tv-on',v!=='all');['day','week','month'].forEach(k=>B.classList.toggle('tv-'+k,v===k));
+  if(DESK)return;const B=document.body,v=WS.view;B.classList.toggle('tv-on',v!=='all');['day','week','month','year'].forEach(k=>B.classList.toggle('tv-'+k,v===k));
   if(!tv.isConnected)board.prepend(tv);tv.textContent='';tv.style.cssText='';
   if(v==='all'){notes.forEach(n=>{const d=dom(n);if(d&&d._tv){d._tv=false;paint(d,n)}});return}
   const W=board.clientWidth,H=board.clientHeight,phone=isPhone(),top=TOPY+(phone?0:8),vis=notes.filter(n=>!isHid(n)).sort(pinFirst),t=TODAY();
   const btn=(txt,label,fn)=>{const b=el('button','tvb');b.type='button';b['textContent']=txt;b.setAttribute('aria-label',label);b.onclick=fn;return b};
   const nav=el('div','tvnav'),ttl=el('h3'),step=v==='day'?1:v==='week'?7:0;
-  const move=dir=>{if(v==='month'){const d=dparse(WS.date);d.setDate(1);d.setMonth(d.getMonth()+dir);WS.date=dkey(d)}else WS.date=dadd(WS.date,dir*step);applyFilter()};
+  const move=dir=>{if(v==='year'){const d=dparse(WS.date);d.setDate(1);d.setFullYear(d.getFullYear()+dir);WS.date=dkey(d);YRSEL=-1}else if(v==='month'){const d=dparse(WS.date);d.setDate(1);d.setMonth(d.getMonth()+dir);WS.date=dkey(d)}else WS.date=dadd(WS.date,dir*step);applyFilter()};
   const m0=monday(WS.date);
-  ttl['textContent']=v==='day'?(WS.date===t?L('Today','Aaj')+'  ·  ':'')+dfmt(WS.date,phone?{weekday:'short',day:'numeric',month:'short'}:{weekday:'long',day:'numeric',month:'long'}):v==='week'?dfmt(m0,{day:'numeric',month:'short'})+' – '+dfmt(dadd(m0,6),{day:'numeric',month:'short',year:'numeric'}):dfmt(WS.date,{month:'long',year:'numeric'});
+  ttl['textContent']=v==='year'?WS.date.slice(0,4):v==='day'?(WS.date===t?L('Today','Aaj')+'  ·  ':'')+dfmt(WS.date,phone?{weekday:'short',day:'numeric',month:'short'}:{weekday:'long',day:'numeric',month:'long'}):v==='week'?dfmt(m0,{day:'numeric',month:'short'})+' – '+dfmt(dadd(m0,6),{day:'numeric',month:'short',year:'numeric'}):dfmt(WS.date,{month:'long',year:'numeric'});
   nav.append(btn('‹',L('Earlier','Pehle'),()=>move(-1)),ttl,btn('›',L('Later','Baad'),()=>move(1)));
-  const inNow=v==='day'?WS.date===t:v==='week'?(t>=m0&&t<=dadd(m0,6)):WS.date.slice(0,7)===t.slice(0,7);
-  if(!inNow){const b=btn(v==='day'?L('Today','Aaj'):v==='week'?L('This week','Yeh hafta'):L('This month','Yeh mahina'),'',()=>{WS.date=t;applyFilter()});b.classList.add('wide');nav.append(b)}
+  const inNow=v==='year'?WS.date.slice(0,4)===t.slice(0,4):v==='day'?WS.date===t:v==='week'?(t>=m0&&t<=dadd(m0,6)):WS.date.slice(0,7)===t.slice(0,7);
+  if(!inNow){const b=btn(v==='year'?L('This year','Yeh saal'):v==='day'?L('Today','Aaj'):v==='week'?L('This week','Yeh hafta'):L('This month','Yeh mahina'),'',()=>{WS.date=t;applyFilter()});b.classList.add('wide');nav.append(b)}
   if(!phone){tv.style.paddingTop=top+'px';nav.style.width=W+'px'}
+  if(v==='month'||v==='year'){const sg=el('div','yseg');[['month',L('Month','Mahina')],['year',L('Year','Saal')]].forEach(([k,x])=>{const b=el('button',null,x);b.type='button';b.setAttribute('aria-pressed',v===k);b.onclick=()=>tvGo(k,k==='month'&&v==='year'&&WS.date.slice(0,4)===t.slice(0,4)?t:WS.date);sg.append(b)});nav.append(sg)}
   tv.append(nav);
+  if(v==='year'){yearDraw(phone,W,top+nav.offsetHeight);return}
   if(phone&&v==='day'){const strip=el('div','pstrip');for(let i=0;i<7;i++){const k=dadd(m0,i),c=notes.filter(n=>n.day===k).length,b=el('button',(k===WS.date?'on':'')+(k===t?' now':''));b.type='button';
       b.append(el('span',null,dfmt(k,{weekday:'narrow'})),el('b',null,String(dparse(k).getDate())));if(c)b.append(el('i'));b.setAttribute('aria-label',dfmt(k,{weekday:'long',day:'numeric',month:'long'})+', '+c+' notes');b.setAttribute('aria-pressed',k===WS.date);b.onclick=()=>{WS.date=k;applyFilter()};strip.append(b)}
     const left=vis.filter(n=>n.type==='todo').reduce((a,n)=>a+n.items.filter(i=>!i.d).length,0),sum=el('p','psum');
@@ -2517,7 +2658,7 @@ function tvLayout(){
 }
 /* in Day and Week the notes are placed for you: a click still edits text, and in Week a drag moves a note to another day */
 {let st=null;const SK='button,input,textarea,select,canvas,label,a,li,.rz,.agc,.agx,.addi,.grow2';
-  board.addEventListener('pointerdown',e=>{if(WS.view==='all'||WS.view==='month'||e.button||isPhone()||DESK)return;const d=e.target.closest('.note');if(!d||e.target.closest(SK))return;
+  board.addEventListener('pointerdown',e=>{if(WS.view==='all'||WS.view==='month'||WS.view==='year'||e.button||isPhone()||DESK)return;const d=e.target.closest('.note');if(!d||e.target.closest(SK))return;
     const ed=e.target.closest('[contenteditable]');if(ed&&document.activeElement===ed)return;const n=notes.find(x=>x.id===d.dataset.id);if(!n)return;
     st={d,n,ed,sx:e.clientX,sy:e.clientY,ox:parseFloat(d.style.left)||0,oy:parseFloat(d.style.top)||0,moved:false};try{board.setPointerCapture(e.pointerId)}catch(x){}});
   board.addEventListener('pointermove',e=>{if(!st)return;if(!st.moved){if(WS.view!=='week'||Math.hypot(e.clientX-st.sx,e.clientY-st.sy)<5)return;st.moved=true;st.d.classList.remove('glide');st.d.classList.add('drag');st.d.style.zIndex=++zTop;if(st.d.contains(document.activeElement))document.activeElement.blur()}
@@ -2586,7 +2727,7 @@ function phBuild(){
       on=()=>{if(!B.classList.contains('ph'))return;const y=top(),now=performance.now(),v=(y-last)/Math.max(8,now-lt);last=y;lt=now;wind=Math.max(-7,Math.min(7,wind+v*2.200));if(!raf)raf=requestAnimationFrame(step)};
     board.addEventListener('scroll',on,{passive:true});addEventListener('scroll',on,{passive:true})}
 }
-function phRender(){if(!PH.tabs)return;for(const b of PH.tabs.children)b.setAttribute('aria-pressed',b.dataset.k===WS.view||(b.dataset.k==='day'&&WS.view==='week'));PH.ag.setAttribute('aria-pressed',wsNext.agent)}
+function phRender(){if(!PH.tabs)return;for(const b of PH.tabs.children)b.setAttribute('aria-pressed',b.dataset.k===WS.view||(b.dataset.k==='day'&&WS.view==='week')||(b.dataset.k==='month'&&WS.view==='year'));PH.ag.setAttribute('aria-pressed',wsNext.agent)}
 /* ---------- notes that age, and the sweep ----------
    A wall dies when old notes pile up. Here a note that nobody has touched for a week starts to fade and says how old it is,
    and the sweep walks through the old ones, one at a time: keep, tomorrow, or done. */
@@ -3318,7 +3459,7 @@ function wsRender(){
   /* spaces */
   seg.textContent='';segw.style.display=PROFILE?'':'none';pOut.style.display=PROFILE?'':'none';
   if(PROFILE)[['',L('All','Sab')],['personal',L('Personal','Personal')],['work',L('Work','Kaam')]].forEach(([k,t])=>{const b=el('button',null,t);b.type='button';b.setAttribute('aria-pressed',WS.space===k);b.onclick=()=>{WS.space=k;applyFilter()};seg.append(b)});
-  {const vs=wsEls.vseg;vs.textContent='';[['all',L('Wall','Wall')],['day',L('Today','Aaj')],['week',L('Week','Hafta')],['month',L('Month','Mahina')]].forEach(([k,t])=>{const b=el('button');b.type='button';b['textContent']=t;b.setAttribute('aria-pressed',WS.view===k);b.onclick=()=>tvGo(k,k==='day'?TODAY():WS.date);vs.append(b)})}
+  {const vs=wsEls.vseg;vs.textContent='';[['all',L('Wall','Wall')],['day',L('Today','Aaj')],['week',L('Week','Hafta')],['month',L('Month','Mahina')],['year',L('Year','Saal')]].forEach(([k,t])=>{const b=el('button');b.type='button';b['textContent']=t;b.setAttribute('aria-pressed',WS.view===k);b.onclick=()=>tvGo(k,k==='day'?TODAY():WS.date);vs.append(b)})}
   ag.setAttribute('aria-pressed',WS.agent);ag.title=L('Show only agentic notes','Sirf agentic notes dikhao');
   bAg.setAttribute('aria-pressed',wsNext.agent);
   /* profile button */
