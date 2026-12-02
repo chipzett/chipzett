@@ -725,6 +725,8 @@ body:has(.stw) .pal{z-index:80}body:has(.stw) .vpill{z-index:81}
 body.ws:not(.fullbar):not(.ph) .ztop .zstu{display:inline-flex!important}
 @media (max-width:980px){.stwb{display:block;overflow:auto}.stwb>aside{display:none}.stwb>main{padding:16px 14px 6px;overflow:visible}.stwg{grid-template-columns:minmax(0,1fr);flex:none}.stwh h2{font-size:22px}.stwsub{font-size:14px}.stwp{min-height:0}.stwp textarea{min-height:130px}.stwv{min-height:120px;overflow:visible}.stws{border-left:0;padding:8px 14px calc(22px + env(safe-area-inset-bottom,0px));overflow:visible}.stws h4:first-child{margin-top:6px}}
 /* Year view */
+header.top a.logo{color:inherit;text-decoration:none}header.top a.logo,.ztop .zbrand{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}header.top a.logo:active,.ztop .zbrand:active{transform:scale(.97)}
+.stw>header b{cursor:default}
 body.tv-year .zbar{display:none}
 .d3{margin:12px 0 4px;border-radius:22px;padding:14px 14px 6px;background:linear-gradient(150deg,#2b2152,#1a1533);border:1px solid rgba(255,255,255,.13);color:#fff;font-family:var(--ui);box-shadow:0 22px 44px -28px #000;transition:border-color .4s,box-shadow .4s}
 .d3.kept{border-color:#ffd66b;box-shadow:0 0 0 1px rgba(255,214,107,.35),0 22px 44px -28px #000}
@@ -1490,7 +1492,7 @@ body.ph .zwelc h2{font-size:23px}
 
 <aside class="hub off" id="hub" aria-label="ChipZett menu">
 <header class="top">
-  <div class="logo"><i></i>ChipZett</div>
+  <a class="logo" href="./" title="Home" aria-label="ChipZett, home"><i></i>ChipZett</a>
   
   <input id="search" class="pill" type="search" placeholder="Dhoondo..." aria-label="Search notes">
   <button id="tip" class="pill">Tip</button>
@@ -2975,7 +2977,7 @@ async function passCheck(){const hs=location.hash||'';if(hs.indexOf('#note=')!==
 /* shared into ChipZett from another app (installed app on Android), or opened with ?text= */
 function shareIn(){let q;try{q=new URLSearchParams(location.search)}catch(e){return}if(!(q.has('text')||q.has('url')||q.has('title')))return;const t=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n').slice(0,4000).trim();
   try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}if(!t)return;add({text:t,day:TODAY()},true);pal(L('Saved as a note for today.','Aaj ke note mein save ho gaya.'))}
-function passInit(){kbInit();backInit();gridInit();expInit();askInit();remInit();selInit();moreInit();deSample();tryIn();lvSync();setInterval(lvQueue,30000);addEventListener('resize',lvQueue);shareIn();passCheck();addEventListener('hashchange',passCheck)}
+function passInit(){kbInit();logoInit();backInit();gridInit();expInit();askInit();remInit();selInit();moreInit();deSample();tryIn();lvSync();setInterval(lvQueue,30000);addEventListener('resize',lvQueue);shareIn();passCheck();addEventListener('hashchange',passCheck)}
 
 /* ---------- pin ---------- */
 const pinFirst=(a,b)=>(b.pin?1:0)-(a.pin?1:0);
@@ -3150,6 +3152,7 @@ function czView(){if(DESK||!document.body.classList.contains('ph'))return;const 
   else if(home&&czViewOn){czViewOn=false;try{if(history.state&&history.state.cz==='view')czBackQuiet(1)}catch(e){}}}
 function czShut(e){e._czGone=1;const ev=new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true});try{e.dispatchEvent(ev)}catch(_){}
   setTimeout(()=>{if(!e.isConnected)return;if(typeof e._close==='function'){try{e._close()}catch(_){}}if(e.isConnected&&!e.classList.contains('pnew'))e.remove()},90);setTimeout(()=>{if(e.isConnected)e.remove()},420)}
+function logoInit(){document.querySelectorAll('header.top .logo,.ztop .zbrand').forEach(a=>{if(a._cz)return;a._cz=1;a.setAttribute('role','link');a.tabIndex=0;a.title=L('Home','Home');a.setAttribute('aria-label',L('ChipZett, home','ChipZett, home'));a.addEventListener('keydown',e=>{if(e.key==='Enter')a.click()});a.addEventListener('click',e=>{e.preventDefault();[...document.body.children].filter(x=>x.matches(CZ_LAYERS)).forEach(x=>{if(typeof x._close==='function')x._close();else x.remove()});if(nOpen)noteClose();const home=isPhone()?'day':'all';if(WS.view!==home||WS.date!==TODAY())tvGo(home,TODAY());try{board.scrollTo({top:0,left:0,behavior:'smooth'})}catch(_){board.scrollTop=0}try{scrollTo({top:0,behavior:'smooth'})}catch(_){}})})}
 function backInit(){if(DESK)return;try{if(history.state&&history.state.cz)history.replaceState(null,'')}catch(e){}
   const sync=()=>{const n=czLayers().length;while(czDepth<n){czDepth++;try{history.pushState({cz:'layer',d:czDepth},'')}catch(e){}}if(czDepth>n){const k=czDepth-n;czDepth=n;czBackQuiet(k)}};
   new MutationObserver(sync).observe(document.body,{childList:true});
@@ -3324,7 +3327,7 @@ function moreInit(){if(DESK)return;const B=document.body,me=$('.ztop .zme');if(!
   const b=el('button','zbtn zmore');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';b.append(el('span',null,L('More','Aur')));b.setAttribute('aria-label',L('More tools','Aur tools'));b.setAttribute('aria-haspopup','menu');me.before(b);let m=null;
   const shut=()=>{if(m){m.remove();m=null;b.setAttribute('aria-expanded','false')}},cl=q=>()=>{const x=$(q);if(x)x.click()};
   b.onclick=()=>{if(m){shut();return}m=el('div','nmenu zmm');m.setAttribute('role','menu');const it=(t,h,fn)=>{const x=el('button'),bt=el('b');x.type='button';x.setAttribute('role','menuitem');bt['textContent']=t;x.append(bt);if(h){const sm=el('small');sm['textContent']=h;x.append(sm)}x.onclick=()=>{shut();fn()};m.append(x)};
-    it('Studio',L('Make a note, a plan, slides or a mind map','Note, plan, slides ya mind map banao'),()=>openStudioHome());it(L('Templates','Templates'),L('Ready-made notes','Bane-banaye notes'),()=>openGallery());it(L('Select notes','Notes chuno'),L('Change several at once','Kai ek saath badlo'),()=>selMode(true));
+    it('Studio',L('Make a note, a plan, slides or a mind map','Note, plan, slides ya mind map banao'),()=>openStudioHome());if(!DESK)it(L('ChipZett website','ChipZett website'),L('Back to chipzett.com','chipzett.com pe wapas'),()=>{setTimeout(()=>{location.href='../'},320)});it(L('Templates','Templates'),L('Ready-made notes','Bane-banaye notes'),()=>openGallery());it(L('Select notes','Notes chuno'),L('Change several at once','Kai ek saath badlo'),()=>selMode(true));
     it(L('Tidy up','Saaf karo'),L('Line the notes up','Notes line me lagao'),cl('.ztop .ztidy'));it(L('Appearance','Roop'),L('Background, style, backup','Background, style, backup'),cl('.ztop .zwall'));it(L('Trash','Trash'),'',()=>openTrash());it(L('All features','Saare features'),'',()=>openExplore());
     document.body.append(m);const r=b.getBoundingClientRect();m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+'px';m.style.top=(r.bottom+6)+'px';b.setAttribute('aria-expanded','true')};
   addEventListener('pointerdown',e=>{if(m&&!m.contains(e.target)&&!b.contains(e.target))shut()},true);addEventListener('keydown',e=>{if(e.key==='Escape')shut()});addEventListener('resize',shut)}
